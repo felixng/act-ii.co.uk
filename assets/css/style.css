@@ -1,0 +1,112 @@
+:root {
+  --orange: #e85a28;
+  --blue: #418bf7;
+  --cream: #f6f7f0;
+  --ink: #111;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--orange);
+  color: var(--cream);
+  line-height: 1.4;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+.wrap {
+  width: min(100% - 3rem, 64rem);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.hero { padding: 1.5rem 0; }
+
+.eyebrows {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 11.4cqi, 7.4rem);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  margin: .75rem 0;
+}
+
+.stage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 19 / 6;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.credit { font-size: .75rem; text-align: right; margin-top: .5rem; }
+
+h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.apps { background: var(--blue); padding: 2rem 0 3.5rem; }
+
+.apps ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: .6rem;
+}
+
+.card img { border-radius: .4rem; flex: none; }
+.card h3 { font-size: .95rem; text-transform: uppercase; }
+.card p { font-size: .75rem; text-transform: uppercase; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
+
+.contact { padding: 2rem 0 1.5rem; }
+
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.button {
+  background: var(--blue);
+  padding: .75rem 2.5rem;
+  border-radius: .4rem;
+  font-size: .85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.signoff {
+  text-align: center;
+  font-size: .8rem;
+  text-transform: uppercase;
+  margin-top: 2rem;
+}

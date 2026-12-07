@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% assign home = site.data.home %}
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrows"><span>{{ home.eyebrow_left }}</span><span>{{ home.eyebrow_right }}</span></p>
+    <h1>{{ home.headline }}</h1>
+    {% if home.hero_image and home.hero_image != "" %}
+    <img class="stage" src="{{ home.hero_image | relative_url }}" alt="{{ home.hero_alt | escape }}">
+    {% endif %}
+    {% if home.photo_credit_name and home.photo_credit_name != "" %}
+    <p class="credit">Photo by
+      {% if home.photo_credit_url and home.photo_credit_url != "" %}<a href="{{ home.photo_credit_url }}">{{ home.photo_credit_name }}</a>{% else %}{{ home.photo_credit_name }}{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</header>
+
+<main class="apps">
+  <div class="wrap">
+    <h2>{{ home.apps_heading }}</h2>
+    <ul>
+      {% for app in site.data.apps.items %}
+      <li class="card">
+        {% if app.icon and app.icon != "" %}<img src="{{ app.icon | relative_url }}" alt="" width="64" height="64">{% endif %}
+        <div>
+          <h3>{% if app.url and app.url != "" %}<a href="{{ app.url }}">{{ app.name }}</a>{% else %}{{ app.name }}{% endif %}</h3>
+          <p>{{ app.tagline }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</main>
+
+<footer class="contact">
+  <div class="wrap">
+    <div class="ask">
+      <h2>{{ home.contact_heading | newline_to_br }}</h2>
+      <a class="button" href="mailto:{{ home.contact_email }}">{{ home.contact_button }}</a>
+    </div>
+    <p class="signoff">{{ home.footer }}</p>
+  </div>
+</footer>

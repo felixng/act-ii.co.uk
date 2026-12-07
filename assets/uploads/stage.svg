@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e7c1" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f6e7c1" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <rect width="950" height="300" fill="#1c1220"/>
+  <path d="M440 0h70l150 260H290z" fill="url(#beam)"/>
+  <rect y="255" width="950" height="45" fill="#3a2418"/>
+  <path d="M0 0h130q-30 130 10 255H0zM950 0H820q30 130-10 255h140z" fill="#5a1f1a"/>
+  <g stroke="#e9d9b0" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M435 215h80M475 215v50M455 265h40"/>
+    <path d="M380 170v95M380 225h35v40"/>
+    <path d="M570 170v95M570 225h-35v40"/>
+  </g>
+</svg>

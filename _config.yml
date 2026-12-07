@@ -1,0 +1,8 @@
+title: Act II Limited
+description: An indie company. The next chapter.
+url: "https://act-ii.co.uk"
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
