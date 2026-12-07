@@ -52,9 +52,8 @@ layout: default
   <footer class="footer">
     <p class="legal">
       <span>&copy; {{ site.time | date: "%Y" }} {{ home.name }}</span>
-      {% if home.registration and home.registration != "" %}<span>{{ home.registration }}</span>{% endif %}
-      {% if home.company_number and home.company_number != "" %}<span>Company No. <span class="num">{{ home.company_number }}</span></span>{% endif %}
-      {% if home.registered_office and home.registered_office != "" %}<span>Registered office: {{ home.registered_office | strip | newline_to_br | replace: "<br />", ", " }}</span>{% endif %}
+      {% if home.company_number and home.company_number != "" %}<span>{% if home.registration and home.registration != "" %}{{ home.registration }} {% endif %}No.&nbsp;<span class="num">{{ home.company_number }}</span></span>{% elsif home.registration and home.registration != "" %}<span>{{ home.registration }}</span>{% endif %}
+      {% if home.registered_office and home.registered_office != "" %}<span>{{ home.registered_office | strip | newline_to_br | replace: "<br />", ", " }}</span>{% endif %}
     </p>
     {% if home.footer and home.footer != "" %}<p class="signoff">{{ home.footer }}</p>{% endif %}
   </footer>

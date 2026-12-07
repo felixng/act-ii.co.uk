@@ -178,11 +178,6 @@
         "name": "narrow",
         "value": "40rem",
         "purpose": "Image switches 4:3 to 19:7 at and above; company details stack one per line below."
-      },
-      {
-        "name": "wide",
-        "value": "60rem",
-        "purpose": "App list becomes three equal columns at and above."
       }
     ]
   },
@@ -207,9 +202,9 @@
       "name": "App List",
       "kind": "custom",
       "refersTo": "app-card",
-      "description": "Auto-fill grid of app cards, columns at least 18rem with 1.5rem gaps; three equal columns from 60rem.",
+      "description": "Auto-fill grid of app cards, columns at least 21rem with 1.5rem gaps; three across the full column, two at mid widths, one on phones.",
       "html": "<ul class=\"ds-apps\"><li class=\"ds-apps-card\"><span class=\"ds-apps-icon\">S</span><span><strong>Stubbed</strong><br>A social theatre diary</span></li><li class=\"ds-apps-card\"><span class=\"ds-apps-icon ds-apps-blank\">N</span><span><strong>Next app</strong><br>Coming soon</span></li></ul>",
-      "css": ".ds-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; } @media (min-width: 60rem) { .ds-apps { grid-template-columns: repeat(3, 1fr); } } .ds-apps-card { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--paper, #fff); color: var(--ink, #111827); font-size: 1rem; line-height: 1.25; } .ds-apps-icon { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: .75rem; background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; font-weight: 700; font-size: 1.375rem; } .ds-apps-blank { background: var(--wash, #f6f7f9); color: var(--ink-2, #4b5563); }"
+      "css": ".ds-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; } .ds-apps-card { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--paper, #fff); color: var(--ink, #111827); font-size: 1rem; line-height: 1.25; } .ds-apps-icon { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: .75rem; background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; font-weight: 700; font-size: 1.375rem; } .ds-apps-blank { background: var(--wash, #f6f7f9); color: var(--ink-2, #4b5563); }"
     },
     {
       "name": "Status Chip",
@@ -223,7 +218,7 @@
       "name": "Company Line",
       "kind": "custom",
       "refersTo": "footer-line",
-      "description": "Bottom-edge company details separated by middots, sign-off right; stacks below 40rem.",
+      "description": "Bottom-edge company details on one short line (registration joined to number, address unlabelled) separated by middots, sign-off right; stacks below 40rem.",
       "html": "<footer class=\"ds-foot\"><p class=\"ds-legal\"><span>&copy; 2026 Act II Limited</span><span>Company No. <span class=\"ds-num\">00000000</span></span></p><p>Made with love by Felix</p></footer>",
       "css": ".ds-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; padding-block: 1.5rem 2rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; font-size: .875rem; color: var(--ink-3, #6b7280); } .ds-foot p { margin: 0; } .ds-legal { display: flex; flex-wrap: wrap; row-gap: .25rem; } .ds-legal > span:not(:first-child)::before { content: \"\\00B7\"; margin-inline: .5em; } .ds-num { font-variant-numeric: tabular-nums; } @media (max-width: 40rem) { .ds-legal { flex-direction: column; } .ds-legal > span:not(:first-child)::before { content: none; } }"
     },

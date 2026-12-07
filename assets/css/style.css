@@ -109,13 +109,9 @@ h1 {
 .app-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
   gap: 1.5rem;
   margin-top: clamp(3.5rem, 11vh, 6rem);
-}
-
-@media (min-width: 60rem) {
-  .app-list { grid-template-columns: repeat(3, 1fr); }
 }
 
 .app {

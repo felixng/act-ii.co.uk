@@ -65,7 +65,7 @@ spacing:
   image-gap: "4rem"
   apps-gap: "clamp(3.5rem, 11vh, 6rem)"
   grid-gap: "1.5rem"
-  column-min: "18rem"
+  column-min: "21rem"
   card-pad: "1.5rem"
   card-inner: "1rem"
 components:
@@ -168,7 +168,7 @@ One sheet, at least the full viewport height (`100svh`), laid out as a three-row
 
 The top row has 2rem block padding: brand name left, email right. Main is not vertically centred; it starts clamp(4rem, 15vh, 7.5rem) below the top row and closes with 4rem, and the middle grid row absorbs the remaining height so the company line rests on the bottom edge. The lede sits 1.5rem under the headline; the app list starts clamp(3.5rem, 11vh, 6rem) below the lede. The optional image follows the lede at 4rem, spans the column, and is 4:3 on narrow screens and 19:7 from 40rem up.
 
-The app list is an auto-fill grid with columns of at least 18rem (or the full width when narrower) and 1.5rem gaps; from 60rem it is three equal columns, so a lone card takes one third of the column and more apps fill the row.
+The app list is an auto-fill grid with columns of at least 21rem (or the full width when narrower) and 1.5rem gaps: three columns across the full 1100px column, two on mid-size screens, one on phones, so a lone card keeps a sensible width and taglines do not wrap.
 
 The bottom edge is a wrapping flex row: company details left, sign-off right. The details run on one line separated by middots; below 40rem they stack one per line and the middots drop.
 
@@ -200,7 +200,7 @@ One soft corner (16px) serves the app cards, the full-card link target and the o
 - **Status chip:** Wash pill, Graphite label text, 0.125rem 0.625rem padding, 0.5rem under the tagline when the CMS status field is filled. Not interactive.
 
 ### Company Line
-The bottom edge in Slate at 0.875rem: copyright and name, then registration, company number (tabular figures) and registered office when set, separated by middots; sign-off on the right. Stacks one per line below 40rem.
+The bottom edge in Slate at 0.875rem, kept to one short line: copyright and name, then the registration phrase joined to the company number ("Registered in England and Wales No. 17558828", tabular figures), then the registered office address with no label, separated by middots; sign-off on the right. Stacks one per line below 40rem.
 
 ### Image (optional)
 Off by default. When set in the CMS: a 16px-cornered panel on a Wash placeholder under the lede, 4:3 narrow and 19:7 wide, no shadow, with an optional Slate caption at 0.8125rem.
