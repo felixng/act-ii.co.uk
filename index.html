@@ -36,7 +36,7 @@ layout: default
         <span class="app-icon app-icon--blank" aria-hidden="true">{{ app.name | slice: 0 }}</span>
         {% endif %}
         <div class="app-text">
-          <h2>{% if linked %}<a href="{{ app.url }}">{{ app.name }}</a>{% else %}{{ app.name }}{% endif %}</h2>
+          <h2>{% if linked %}<a href="{{ app.url }}" target="_blank" rel="noopener">{{ app.name }}<span class="visually-hidden"> (opens in a new tab)</span></a>{% else %}{{ app.name }}{% endif %}</h2>
           {% if app.tagline and app.tagline != "" %}<p>{{ app.tagline }}</p>{% endif %}
           {% if app.status and app.status != "" %}<p class="app-status">{{ app.status }}</p>{% endif %}
         </div>
