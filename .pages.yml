@@ -8,18 +8,18 @@ content:
     type: file
     path: _data/home.yml
     fields:
-      - { name: eyebrow_left, label: Top left text, type: string }
-      - { name: eyebrow_right, label: Top right text, type: string }
-      - { name: headline, label: Headline, type: string, required: true }
-      - { name: hero_image, label: Hero image, type: image }
-      - { name: hero_alt, label: Hero image description, type: string }
+      - { name: name, label: Company name, type: string, required: true }
+      - { name: headline, label: Headline (one line per row), type: text, required: true }
+      - { name: lede, label: Line under the headline, type: string }
+      - { name: hero_image, label: "Main image (optional, shown under the headline)", type: image }
+      - { name: hero_alt, label: Main image description, type: string }
       - { name: photo_credit_name, label: Photo credit name, type: string }
       - { name: photo_credit_url, label: Photo credit link, type: string }
-      - { name: apps_heading, label: Apps heading, type: string }
-      - { name: contact_heading, label: Contact heading, type: text }
-      - { name: contact_button, label: Button text, type: string }
       - { name: contact_email, label: Contact email, type: string, required: true }
-      - { name: footer, label: Footer text, type: string }
+      - { name: registration, label: "Registration (e.g. Registered in England and Wales)", type: string }
+      - { name: company_number, label: Company number, type: string }
+      - { name: registered_office, label: Registered office address, type: text }
+      - { name: footer, label: Sign-off, type: string }
 
   - name: apps
     label: Apps
@@ -35,3 +35,4 @@ content:
           - { name: tagline, label: Tagline, type: string }
           - { name: icon, label: Icon, type: image }
           - { name: url, label: Link, type: string }
+          - { name: status, label: "Status (optional, e.g. In development)", type: string }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#f8fafc" stop-opacity=".06"/>
+    </linearGradient>
+    <radialGradient id="pool" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f8fafc" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#f8fafc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="950" height="300" fill="#111827"/>
+  <rect y="262" width="950" height="38" fill="#0b1220"/>
+  <path d="M445 0h60l135 266H310z" fill="url(#beam)"/>
+  <ellipse cx="475" cy="266" rx="170" ry="14" fill="url(#pool)"/>
+  <g fill="#e5e7eb">
+    <!-- table: top, apron, two legs -->
+    <rect x="425" y="206" width="100" height="6" rx="2"/>
+    <rect x="433" y="212" width="5" height="54" rx="1.5"/>
+    <rect x="512" y="212" width="5" height="54" rx="1.5"/>
+    <!-- left chair, facing right: back, seat, legs -->
+    <rect x="370" y="182" width="5" height="84" rx="1.5"/>
+    <rect x="370" y="226" width="38" height="5" rx="1.5"/>
+    <rect x="403" y="231" width="5" height="35" rx="1.5"/>
+    <rect x="378" y="190" width="3" height="32" rx="1" opacity=".55"/>
+    <!-- right chair, facing left -->
+    <rect x="575" y="182" width="5" height="84" rx="1.5"/>
+    <rect x="542" y="226" width="38" height="5" rx="1.5"/>
+    <rect x="542" y="231" width="5" height="35" rx="1.5"/>
+    <rect x="569" y="190" width="3" height="32" rx="1" opacity=".55"/>
+  </g>
+</svg>

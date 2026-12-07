@@ -2,45 +2,60 @@
 layout: default
 ---
 {% assign home = site.data.home %}
+{% assign apps = site.data.apps.items %}
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrows"><span>{{ home.eyebrow_left }}</span><span>{{ home.eyebrow_right }}</span></p>
-    <h1>{{ home.headline }}</h1>
+<div class="sheet">
+  <header class="nav">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ home.name }}</a>
+    <p class="nav-email">{{ home.contact_email }}</p>
+  </header>
+
+  <main class="main">
+    <h1>{{ home.headline | strip | newline_to_br }}</h1>
+    {% if home.lede and home.lede != "" %}<p class="lede">{{ home.lede | replace: "-", "‑" }}</p>{% endif %}
+
     {% if home.hero_image and home.hero_image != "" %}
-    <img class="stage" src="{{ home.hero_image | relative_url }}" alt="{{ home.hero_alt | escape }}">
+    <figure class="visual">
+      <img src="{{ home.hero_image | relative_url }}" alt="{{ home.hero_alt | escape }}" width="1900" height="600">
+      {% if home.photo_credit_name and home.photo_credit_name != "" %}
+      <figcaption>Photo by
+        {% if home.photo_credit_url and home.photo_credit_url != "" %}<a href="{{ home.photo_credit_url }}">{{ home.photo_credit_name }}</a>{% else %}{{ home.photo_credit_name }}{% endif %}
+      </figcaption>
+      {% endif %}
+    </figure>
     {% endif %}
-    {% if home.photo_credit_name and home.photo_credit_name != "" %}
-    <p class="credit">Photo by
-      {% if home.photo_credit_url and home.photo_credit_url != "" %}<a href="{{ home.photo_credit_url }}">{{ home.photo_credit_name }}</a>{% else %}{{ home.photo_credit_name }}{% endif %}
-    </p>
-    {% endif %}
-  </div>
-</header>
 
-<main class="apps">
-  <div class="wrap">
-    <h2>{{ home.apps_heading }}</h2>
-    <ul>
-      {% for app in site.data.apps.items %}
-      <li class="card">
-        {% if app.icon and app.icon != "" %}<img src="{{ app.icon | relative_url }}" alt="" width="64" height="64">{% endif %}
-        <div>
-          <h3>{% if app.url and app.url != "" %}<a href="{{ app.url }}">{{ app.name }}</a>{% else %}{{ app.name }}{% endif %}</h3>
-          <p>{{ app.tagline }}</p>
+    {% if apps and apps.size > 0 %}
+    <ul class="app-list" aria-label="Apps">
+      {% for app in apps %}
+      {% assign linked = false %}{% if app.url and app.url != "" %}{% assign linked = true %}{% endif %}
+      <li class="app{% if linked %} is-linked{% endif %}">
+        {% if app.icon and app.icon != "" %}
+        <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="80" height="80">
+        {% else %}
+        <span class="app-icon app-icon--blank" aria-hidden="true">{{ app.name | slice: 0 }}</span>
+        {% endif %}
+        <div class="app-text">
+          <h2>{% if linked %}<a href="{{ app.url }}">{{ app.name }}</a>{% else %}{{ app.name }}{% endif %}</h2>
+          {% if app.tagline and app.tagline != "" %}<p>{{ app.tagline }}</p>{% endif %}
+          {% if app.status and app.status != "" %}<p class="app-status">{{ app.status }}</p>{% endif %}
         </div>
+        {% if linked %}
+        <svg class="app-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {% endif %}
       </li>
       {% endfor %}
     </ul>
-  </div>
-</main>
+    {% endif %}
+  </main>
 
-<footer class="contact">
-  <div class="wrap">
-    <div class="ask">
-      <h2>{{ home.contact_heading | newline_to_br }}</h2>
-      <a class="button" href="mailto:{{ home.contact_email }}">{{ home.contact_button }}</a>
-    </div>
-    <p class="signoff">{{ home.footer }}</p>
-  </div>
-</footer>
+  <footer class="footer">
+    <p class="legal">
+      <span>&copy; {{ site.time | date: "%Y" }} {{ home.name }}</span>
+      {% if home.registration and home.registration != "" %}<span>{{ home.registration }}</span>{% endif %}
+      {% if home.company_number and home.company_number != "" %}<span>Company No. <span class="num">{{ home.company_number }}</span></span>{% endif %}
+      {% if home.registered_office and home.registered_office != "" %}<span>Registered office: {{ home.registered_office | strip | newline_to_br | replace: "<br />", ", " }}</span>{% endif %}
+    </p>
+    {% if home.footer and home.footer != "" %}<p class="signoff">{{ home.footer }}</p>{% endif %}
+  </footer>
+</div>

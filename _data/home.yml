@@ -1,14 +1,14 @@
-eyebrow_left: An indie company
-eyebrow_right: The next chapter
-headline: Act II Limited
-hero_image: /assets/uploads/stefano-stacchini-jhPSJDhiRyQ-unsplash.jpg
+name: Act II Limited
+headline: |-
+  An indie company.
+  The next chapter.
+lede: Apps made with care.
+hero_image: ""
 hero_alt: An empty stage with a table and chairs under a spotlight
 photo_credit_name: stefano stacchini
 photo_credit_url: https://unsplash.com/@stak59
-apps_heading: Our Apps
-contact_heading: |-
-  Suggestions?
-  Questions?
-contact_button: Email us
 contact_email: hello@act-ii.co.uk
+registration: ""
+company_number: ""
+registered_office: ""
 footer: Made with love by Felix

@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T18:00:00Z",
+  "title": "Design System: Act II Limited",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Studio Ink",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#030712",
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#4b5563",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#6b7280",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#111827",
+          "#374151",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f6f7f9",
+          "#ffffff"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "#111827",
+          "#374151",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f6f7f9",
+          "#ffffff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e5e7eb",
+        "tonalRamp": [
+          "#111827",
+          "#374151",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f3f4f6",
+          "#f9fafb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The two-line headline only; the one tracked role."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One short line under the headline, Graphite, no measure cap."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Brand name and plain-text email on the top row."
+      },
+      "monogram": {
+        "displayName": "Monogram",
+        "purpose": "First letter of an app name in a blank icon."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "App names in cards."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; app taglines in Studio Ink at line-height 1.25."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Bottom-edge company line and sign-off."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status chips; captions at the same size in weight 400."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hover",
+        "value": "0 1px 2px rgb(17 24 39 / .05), 0 12px 24px -12px rgb(17 24 39 / .18)",
+        "purpose": "A linked app card under the pointer, with a 2px lift."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #2563eb; outline-offset: 3px; border-radius: 6px",
+        "purpose": "Global :focus-visible treatment; the only use of blue."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The single easing curve for every transition and the load moment."
+      },
+      {
+        "name": "hover",
+        "value": "0.25s",
+        "purpose": "Border, shadow, lift and chevron transitions on linked app cards."
+      },
+      {
+        "name": "settle",
+        "value": "1.1s; translateY(12px); 0.08s stagger across headline, lede, app list",
+        "purpose": "The one load moment, only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "40rem",
+        "purpose": "Image switches 4:3 to 19:7 at and above; company details stack one per line below."
+      },
+      {
+        "name": "wide",
+        "value": "60rem",
+        "purpose": "App list becomes three equal columns at and above."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-brand",
+      "description": "Brand name left, email as plain selectable text right; no menu, no blue.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Act II Limited</a><p class=\"ds-email\">hello@act-ii.co.uk</p></header>",
+      "css": ".ds-nav { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 2rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--ink, #111827); } .ds-brand, .ds-email { margin: 0; color: inherit; text-decoration: none; } .ds-brand:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "App Card",
+      "kind": "card",
+      "refersTo": "app-card",
+      "description": "Compact hairline-bordered 16px card: 3.5rem icon, name over tagline, chevron when linked; lifts on hover only when linked.",
+      "html": "<div class=\"ds-app\"><span class=\"ds-app-icon\">S</span><div class=\"ds-app-text\"><h2><a href=\"#\">Stubbed</a></h2><p>A social theatre diary</p></div><svg class=\"ds-app-arrow\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7 4l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div>",
+      "css": ".ds-app { position: relative; display: flex; align-items: center; gap: 1rem; max-width: 22rem; padding: 1.5rem; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--paper, #fff); font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; color: var(--ink, #111827); transition: border-color .25s cubic-bezier(.16,1,.3,1), box-shadow .25s cubic-bezier(.16,1,.3,1), transform .25s cubic-bezier(.16,1,.3,1); } .ds-app:hover { border-color: #d1d5db; box-shadow: 0 1px 2px rgb(17 24 39 / .05), 0 12px 24px -12px rgb(17 24 39 / .18); transform: translateY(-2px); } .ds-app-icon { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: .75rem; background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; font-weight: 700; font-size: 1.375rem; } .ds-app-text { flex: 1; min-width: 0; font-size: 1rem; line-height: 1.25; } .ds-app h2 { margin: 0; font-size: 1rem; font-weight: 700; } .ds-app h2 a { color: inherit; text-decoration: none; } .ds-app h2 a::after { content: \"\"; position: absolute; inset: 0; border-radius: 16px; } .ds-app h2 a:focus-visible { outline: none; } .ds-app:focus-within { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; } .ds-app p { margin: 0; color: var(--ink, #111827); } .ds-app-arrow { flex: none; width: 1.25rem; height: 1.25rem; color: var(--ink-3, #6b7280); transition: transform .25s cubic-bezier(.16,1,.3,1), color .25s cubic-bezier(.16,1,.3,1); } .ds-app:hover .ds-app-arrow { color: var(--ink, #111827); transform: translateX(2px); }"
+    },
+    {
+      "name": "App List",
+      "kind": "custom",
+      "refersTo": "app-card",
+      "description": "Auto-fill grid of app cards, columns at least 18rem with 1.5rem gaps; three equal columns from 60rem.",
+      "html": "<ul class=\"ds-apps\"><li class=\"ds-apps-card\"><span class=\"ds-apps-icon\">S</span><span><strong>Stubbed</strong><br>A social theatre diary</span></li><li class=\"ds-apps-card\"><span class=\"ds-apps-icon ds-apps-blank\">N</span><span><strong>Next app</strong><br>Coming soon</span></li></ul>",
+      "css": ".ds-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; } @media (min-width: 60rem) { .ds-apps { grid-template-columns: repeat(3, 1fr); } } .ds-apps-card { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--paper, #fff); color: var(--ink, #111827); font-size: 1rem; line-height: 1.25; } .ds-apps-icon { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: .75rem; background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; font-weight: 700; font-size: 1.375rem; } .ds-apps-blank { background: var(--wash, #f6f7f9); color: var(--ink-2, #4b5563); }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Non-interactive Wash pill under an app tagline.",
+      "html": "<span class=\"ds-chip\">In development</span>",
+      "css": ".ds-chip { display: inline-block; padding: .125rem .625rem; border-radius: 999px; background: var(--wash, #f6f7f9); color: var(--ink-2, #4b5563); font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; font-size: .8125rem; font-weight: 500; }"
+    },
+    {
+      "name": "Company Line",
+      "kind": "custom",
+      "refersTo": "footer-line",
+      "description": "Bottom-edge company details separated by middots, sign-off right; stacks below 40rem.",
+      "html": "<footer class=\"ds-foot\"><p class=\"ds-legal\"><span>&copy; 2026 Act II Limited</span><span>Company No. <span class=\"ds-num\">00000000</span></span></p><p>Made with love by Felix</p></footer>",
+      "css": ".ds-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; padding-block: 1.5rem 2rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; font-size: .875rem; color: var(--ink-3, #6b7280); } .ds-foot p { margin: 0; } .ds-legal { display: flex; flex-wrap: wrap; row-gap: .25rem; } .ds-legal > span:not(:first-child)::before { content: \"\\00B7\"; margin-inline: .5em; } .ds-num { font-variant-numeric: tabular-nums; } @media (max-width: 40rem) { .ds-legal { flex-direction: column; } .ds-legal > span:not(:first-child)::before { content: none; } }"
+    },
+    {
+      "name": "Image Panel (optional)",
+      "kind": "custom",
+      "refersTo": "image",
+      "description": "Off by default; when set in the CMS, a 16px-cornered panel spanning the column under the lede, 4:3 narrow and 19:7 wide, no shadow.",
+      "html": "<figure class=\"ds-visual\"><div class=\"ds-visual-img\"></div><figcaption>Photo by Someone</figcaption></figure>",
+      "css": ".ds-visual { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; } .ds-visual-img { width: 100%; aspect-ratio: 19 / 7; border-radius: 16px; background: var(--wash, #f6f7f9); } .ds-visual figcaption { margin-top: .75rem; font-size: .8125rem; color: var(--ink-3, #6b7280); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Credential",
+    "overview": "A white page, near-black ink, the device's own sans. The whole site is one sheet the height of the screen, held in a centred 1100px column: the company name and email across the top, a large bold two-line statement and one short line set high on the page, the app cards beneath it, and the registered company details along the bottom edge. It exists to make a one-person studio read as a real, careful company within a glance, held to the finish of Things and Linear: nothing is decorative, every value is deliberate, and craft shows in spacing, weight and restraint rather than in ornament.\n\nDensity is low and there is nothing to scroll to. There are no section headings, no panels and no buttons; the page carries one statement, the apps, and the facts. Colour is rationed to the point of absence: the only colourful objects are app icons, and the single blue appears only as the keyboard focus ring. An image under the statement is supported but off by default; when the owner sets one in the CMS it sits as a rounded panel inside the palette.\n\nMotion is a single authored moment: on load the headline, the lede and the app list settle upward into place in a short stagger. Everything else moves only in response to the pointer, briefly and on one easing curve.",
+    "keyCharacteristics": [
+      "One full-height sheet in a centred 1100px column: top row, statement set high, apps, bottom-edge company line.",
+      "White ground, near-black ink, three grey tiers; blue only as the focus ring.",
+      "The system font stack for every role; hierarchy from size and weight (700 for the headline and app names), with tracking only on the headline.",
+      "Compact app cards on a hairline at one 16px corner, three to a row on wide screens; app icons are the only colour objects.",
+      "Plain text where nothing needs clicking: the email is text, not a link."
+    ],
+    "rules": [
+      {
+        "name": "The Icons Carry Colour Rule",
+        "body": "App icons are the only multicoloured objects on a page. Surfaces, images and chrome stay in ink, greys and white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Focus-Only Blue Rule",
+        "body": "Signal Blue appears only when a keyboard user focuses something. At rest and on hover the page has no blue at all.",
+        "section": "colors"
+      },
+      {
+        "name": "The Headline Alone Is Tracked Rule",
+        "body": "Only the display headline carries negative tracking (-0.03em). The nav row, app names, body, lede and small text are set at the face's default spacing.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Stack Rule",
+        "body": "Every role uses the system stack. Hierarchy comes from size and weight, never from a second family. Registration numbers use tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Until Touched Rule",
+        "body": "Cards rest flat on a hairline. They lift only in response to the pointer, and only when they link somewhere.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the whole page on one screen inside the 1100px column: top row, statement and apps, company line on the bottom edge.",
+      "Do keep every surface in white, Wash, greys and Studio Ink; let app icons supply the colour.",
+      "Do keep Signal Blue to the focus ring alone.",
+      "Do set every role in the system stack; weight 700 for the headline and app names, and tracking (-0.03em) on the headline only.",
+      "Do use the 16px corner for cards and the image, 0.75rem for icons and full pills for status.",
+      "Do lift cards only on hover and only when they link; use the one documented shadow and the single easing curve.",
+      "Do keep all motion behind `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "Don't add section headings, panels or buttons; the page states itself without them.",
+      "Don't add a second accent colour, or use blue for text, fills, borders or hover.",
+      "Don't add a webfont or a second family.",
+      "Don't put eyebrows or kickers above the headline.",
+      "Don't add resting shadows to cards or icons, or hard offset shadows anywhere.",
+      "Don't centre-align content; the page reads from a single left edge."
+    ]
+  }
+}
